@@ -4,12 +4,12 @@ import { Link } from 'react-router-dom'
 export function NotFound() {
   return (
     <main className="flex min-h-dvh items-center justify-center">
-      <div className="container-x py-32 text-center">
-        <p className="font-mono text-sm tracking-[0.3em] text-accent uppercase">404</p>
+      <div className="container-x py-24">
+        <p className="eyebrow mb-2">404</p>
         <h1 className="section-title">
           Lost in the code?
         </h1>
-        <p className="mt-4 text-base text-mist">
+        <p className="body-copy mt-8">
           The page you're looking for doesn't exist.
         </p>
         <Link

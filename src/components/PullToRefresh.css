@@ -1,0 +1,65 @@
+html.has-pull-to-refresh {
+  overscroll-behavior-y: none;
+}
+
+.pull-refresh:has(#home) {
+  background: var(--hero-bg);
+}
+
+.pull-refresh-stage {
+  position: relative;
+  background: var(--color-ink);
+}
+
+.pull-refresh-indicator {
+  position: fixed;
+  z-index: 35;
+  top: calc(var(--header-height) + 0.3rem);
+  left: 50%;
+  display: flex;
+  min-height: 2.45rem;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.45rem 0.85rem;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-bone);
+  box-shadow: var(--card-shadow);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+
+.pull-refresh-indicator[data-phase="ready"] {
+  width: 2.45rem;
+  justify-content: center;
+  padding: 0;
+  border-color: var(--color-accent);
+}
+
+.pull-refresh-indicator[data-phase="ready"] .pull-refresh-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.pull-refresh-indicator[data-phase="ready"] svg,
+.pull-refresh-indicator[data-phase="refreshing"] svg {
+  color: var(--color-accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pull-refresh-indicator[data-phase="refreshing"] svg {
+    animation: pull-refresh-spin 420ms linear infinite;
+  }
+}
+
+@keyframes pull-refresh-spin {
+  to { transform: rotate(1turn); }
+}

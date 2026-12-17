@@ -53,7 +53,7 @@ export function DevMode() {
         </span>
         <div>
           <p className="text-sm font-medium text-accent">DEV MODE UNLOCKED</p>
-          <p className="text-[11px] text-mist">↑ ↑ ↓ ↓ ← → ← → B A · nice one</p>
+          <p className="meta-text text-mist">↑ ↑ ↓ ↓ ← → ← → B A · nice one</p>
         </div>
       </div>
       <div className="pointer-events-none fixed inset-0 z-40">

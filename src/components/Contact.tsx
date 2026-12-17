@@ -56,7 +56,7 @@ export function Contact() {
 
   const field = (key: keyof typeof initial) =>
     cx(
-      'w-full rounded-xl border bg-ink-2 px-4 py-3 text-base text-bone placeholder:text-mist/50 focus:border-accent/70',
+      'w-full rounded-xl border bg-ink-2 px-4 py-3 text-base text-bone placeholder:text-mist focus:border-accent/70',
       errors[key] ? 'border-accent' : 'border-line',
     )
 
@@ -69,15 +69,15 @@ export function Contact() {
           description="Have an idea, opportunity or project you'd like to discuss? Send me a message."
         />
 
-        <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
-          <div className="space-y-5">
+        <div className="section-split items-start">
+          <div className="item-stack">
             <div>
               <a
                 href={`mailto:${site.email}`}
-                className="block rounded-2xl border border-line bg-surface/60 p-6 hover:border-accent/40"
+                className="contact-link item-surface block"
               >
-                <p className="font-mono text-xs tracking-widest text-mist uppercase">Email</p>
-                <p className="mt-2 wrap-anywhere text-base text-bone">{site.email}</p>
+                <h3 className="item-title">Email</h3>
+                <p className="body-copy mt-2 wrap-anywhere">{site.email}</p>
               </a>
             </div>
             {Object.values(site.socials)
@@ -88,11 +88,11 @@ export function Contact() {
                     href={s.url}
                     target="_blank"
                     rel="noreferrer"
-                    className="group flex items-center justify-between gap-3 rounded-2xl border border-line bg-surface/60 p-6 hover:border-accent/40"
+                    className="contact-link item-surface group flex items-center justify-between gap-3"
                   >
                     <div>
-                      <p className="font-mono text-xs tracking-widest text-mist uppercase">{s.label}</p>
-                      <p className="mt-2 wrap-anywhere text-base text-bone">@{s.handle}</p>
+                      <h3 className="item-title">{s.label}</h3>
+                      <p className="body-copy mt-2 wrap-anywhere">@{s.handle}</p>
                     </div>
                     <Send className="h-5 w-5 shrink-0 text-mist group-hover:text-accent" />
                   </a>
@@ -100,41 +100,41 @@ export function Contact() {
               ))}
           </div>
 
-          <form onSubmit={onSubmit} noValidate className="rounded-2xl border border-line bg-surface/60 p-6 md:p-8">
+          <form onSubmit={onSubmit} noValidate className="item-surface">
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
-                <label htmlFor="name" className="mb-1.5 block font-mono text-xs text-mist">
+                <label htmlFor="name" className="meta-text mb-2 block font-semibold text-mist">
                   Name
                 </label>
                 <input id="name" value={form.name} onChange={set('name')} placeholder="Your name" className={field('name')} />
-                {errors.name && <p className="mt-1.5 text-xs text-accent">{errors.name}</p>}
+                {errors.name && <p className="meta-text mt-2 text-accent">{errors.name}</p>}
               </div>
               <div>
-                <label htmlFor="email" className="mb-1.5 block font-mono text-xs text-mist">
+                <label htmlFor="email" className="meta-text mb-2 block font-semibold text-mist">
                   Email
                 </label>
                 <input id="email" type="email" value={form.email} onChange={set('email')} placeholder="you@example.com" className={field('email')} />
-                {errors.email && <p className="mt-1.5 text-xs text-accent">{errors.email}</p>}
+                {errors.email && <p className="meta-text mt-2 text-accent">{errors.email}</p>}
               </div>
             </div>
             <div className="mt-4">
-              <label htmlFor="subject" className="mb-1.5 block font-mono text-xs text-mist">
+              <label htmlFor="subject" className="meta-text mb-2 block font-semibold text-mist">
                 Subject
               </label>
               <input id="subject" value={form.subject} onChange={set('subject')} placeholder="What is this about?" className={field('subject')} />
             </div>
             <div className="mt-4">
-              <label htmlFor="message" className="mb-1.5 block font-mono text-xs text-mist">
+              <label htmlFor="message" className="meta-text mb-2 block font-semibold text-mist">
                 Message
               </label>
               <textarea id="message" value={form.message} onChange={set('message')} placeholder="Tell me about your idea or opportunity…" rows={5} className={cx(field('message'), 'resize-none')} />
-              {errors.message && <p className="mt-1.5 text-xs text-accent">{errors.message}</p>}
+              {errors.message && <p className="meta-text mt-2 text-accent">{errors.message}</p>}
             </div>
 
             <button
               type="submit"
               disabled={status === 'sending'}
-              className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-accent px-6 py-3.5 text-sm font-semibold text-white hover:bg-accent-2 disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto"
+              className="action-primary mt-6 w-full justify-center disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto"
             >
               {status === 'sending' ? (
                 <>
@@ -142,20 +142,20 @@ export function Contact() {
                 </>
               ) : (
                 <>
-                  <Send className="h-4 w-4" />
+                  <Send className="action-icon size-4" aria-hidden="true" />
                   Send Message
                 </>
               )}
             </button>
 
             {status === 'success' && (
-              <p className="mt-4 flex items-center gap-2 rounded-xl border border-accent/40 bg-accent-soft px-4 py-3 text-sm text-accent" role="status">
+              <p className="mt-4 flex items-center gap-2 rounded-xl border border-accent/40 bg-accent-soft px-4 py-3 meta-text text-accent" role="status">
                 <CheckCircle2 className="h-4 w-4 shrink-0" />
                 Thanks — your message has been sent.
               </p>
             )}
             {status === 'error' && (
-              <p className="mt-4 flex items-center gap-2 rounded-xl border border-accent/40 bg-accent-soft px-4 py-3 text-sm text-accent" role="alert">
+              <p className="mt-4 flex items-center gap-2 rounded-xl border border-accent/40 bg-accent-soft px-4 py-3 meta-text text-accent" role="alert">
                 <XCircle className="h-4 w-4 shrink-0" />
                 {site.contactEndpoint
                   ? "Something went wrong. Please try again."

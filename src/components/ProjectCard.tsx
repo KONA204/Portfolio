@@ -2,12 +2,20 @@ import { ArrowUpRight } from 'lucide-react'
 import { GithubIcon } from './BrandIcons'
 import { Link } from 'react-router-dom'
 import type { Project } from '../data/projects'
+import { useProjectOrigin } from '../hooks/useProjectTransition'
+import { prefetchProjectCover } from './projectCoverSources'
 import { ProjectVisual } from './ProjectVisual'
 
 export function ProjectCard({ project }: { project: Project }) {
+  const origin = useProjectOrigin()
+
   return (
-    <article className="project-card">
-      <Link to={`/projects/${project.slug}`} className="project-link">
+    <article className="project-card" data-work-reveal>
+      <Link to={`/projects/${project.slug}`} className="project-link" state={origin} data-project-origin={project.slug}
+        onPointerEnter={() => prefetchProjectCover(project.slug)}
+        onPointerDown={() => prefetchProjectCover(project.slug)}
+        onFocus={() => prefetchProjectCover(project.slug)}
+      >
         <div className="project-cover">
           <ProjectVisual project={project} className="aspect-[16/10]" />
           <span className="project-hover-label" aria-hidden="true">

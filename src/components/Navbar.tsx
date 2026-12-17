@@ -1,10 +1,11 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { ArrowUpRight, Menu, X } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 import { site } from '../data/site'
-import { useScrolled } from '../hooks/useScroll'
+import { scrollBehavior, useScrollDirection } from '../hooks/useScroll'
 import { useActiveSection } from '../hooks/useActiveSection'
 import { cx } from '../utils/cx'
+import './Navbar.css'
 
 const links = [
   { label: 'Home', to: '/', id: 'home' },
@@ -18,18 +19,46 @@ const links = [
 const sectionIds = ['home', 'featured', 'projects', 'about', 'skills', 'experience', 'contact']
 
 export function Navbar() {
-  const scrolled = useScrolled(16)
   const [open, setOpen] = useState(false)
+  const [instantMenu, setInstantMenu] = useState(false)
+  const [hovered, setHovered] = useState<string | null>(null)
   const menuRef = useRef<HTMLDivElement>(null)
   const toggleRef = useRef<HTMLButtonElement>(null)
-  const { pathname, hash } = useLocation()
-  const active = useActiveSection(sectionIds)
+  const railRef = useRef<HTMLDivElement>(null)
+  const markerRef = useRef<HTMLSpanElement>(null)
+  const { pathname, hash, key } = useLocation()
+  const { scrolled, hidden } = useScrollDirection(key)
+  const section = useActiveSection(sectionIds, key)
+  const current = pathname === '/'
+    ? (section === 'featured' ? 'projects' : section || hash.slice(1) || 'home')
+    : pathname.startsWith('/projects/') ? 'projects' : ''
+  const targetId = hidden ? current : hovered ?? current
+
+  useLayoutEffect(() => {
+    const rail = railRef.current
+    const marker = markerRef.current
+    if (!rail || !marker) return
+
+    const placeMarker = () => {
+      const item = rail.querySelector<HTMLElement>(`[data-nav-id="${targetId}"]`)
+      marker.dataset.visible = String(Boolean(item?.offsetWidth))
+      if (!item?.offsetWidth) return
+      marker.style.setProperty('--marker-x', `${item.offsetLeft}px`)
+      marker.style.setProperty('--marker-scale', String(item.offsetWidth / 100))
+    }
+
+    placeMarker()
+    const observer = new ResizeObserver(placeMarker)
+    observer.observe(rail)
+    return () => observer.disconnect()
+  }, [targetId])
 
   useEffect(() => {
     if (!open) return
 
     const onKey = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
+        setInstantMenu(true)
         setOpen(false)
         toggleRef.current?.focus()
       }
@@ -43,91 +72,117 @@ export function Navbar() {
         setOpen(false)
       }
     }
+    const desktop = window.matchMedia('(min-width: 64rem)')
+    const onBreakpoint = (event: MediaQueryListEvent) => {
+      if (event.matches) setOpen(false)
+    }
 
     window.addEventListener('keydown', onKey)
     document.addEventListener('pointerdown', onPointerDown)
+    desktop.addEventListener('change', onBreakpoint)
     return () => {
       window.removeEventListener('keydown', onKey)
       document.removeEventListener('pointerdown', onPointerDown)
+      desktop.removeEventListener('change', onBreakpoint)
     }
   }, [open])
 
-  const select = (to: string) => {
+  const select = (event: MouseEvent<HTMLAnchorElement>, to: string) => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+    setHovered(null)
+    setInstantMenu(event.detail === 0)
     setOpen(false)
     if (pathname + hash !== to) return
-    const id = hash.slice(1) || 'home'
-    document.getElementById(id)?.scrollIntoView()
+    event.preventDefault()
+    const target = document.getElementById(hash.slice(1) || 'home')
+    if (event.detail === 0 && target) {
+      target.tabIndex = -1
+      target.focus({ preventScroll: true })
+    }
+    if (hash) target?.scrollIntoView({ behavior: scrollBehavior() })
+    else window.scrollTo({ top: 0, behavior: scrollBehavior() })
   }
 
-  const isActive = (id: string) => pathname === '/' && (
-    id === active || (id === 'projects' && active === 'featured')
-  )
-
   return (
-    <header className={cx(
-      'site-header fixed inset-x-0 top-0 z-40 border-b bg-ink',
-      scrolled || open ? 'border-line' : 'border-transparent',
-    )}>
-      <nav className="container-x flex h-[4.5rem] items-center justify-between" aria-label="Primary">
-        <Link to="/" onClick={() => select('/')} className="inline-flex min-h-11 items-center font-display text-[1.7rem] leading-none text-bone" aria-label="Emmanuel Idowu — home">
-          {site.brand}
-        </Link>
+    <header
+      className="site-header fixed inset-x-0 top-0 z-40"
+      data-scrolled={scrolled}
+      data-hidden={hidden && !open}
+    >
+      <div className="container-x">
+        <nav className="nav-shell" aria-label="Primary">
+          <Link to="/" onClick={(event) => select(event, '/')} className="site-brand" aria-label={`${site.name} — home`}>
+            <span className="nav-monogram" aria-hidden="true">{site.initials}</span>
+            <span>{site.name}</span>
+          </Link>
 
-        <div className="hidden items-center gap-1 lg:flex">
-          {links.map(({ id, label, to }) => (
-            <Link
-              key={id}
-              to={to}
-              onClick={() => select(to)}
-              aria-current={isActive(id) ? 'location' : undefined}
-              className={cx('nav-link', isActive(id) && 'nav-link-active')}
-            >
-              {label}
-            </Link>
-          ))}
-          <a href={site.resumeUrl} target="_blank" rel="noreferrer" className="text-action ml-4">
+          <div ref={railRef} className="desktop-navigation hidden lg:flex" onPointerLeave={() => setHovered(null)}>
+            <span ref={markerRef} className="nav-marker" aria-hidden="true" />
+            {links.map(({ id, label, to }) => (
+              <Link
+                key={id}
+                to={to}
+                data-nav-id={id}
+                onPointerEnter={(event) => { if (event.pointerType === 'mouse') setHovered(id) }}
+                onClick={(event) => select(event, to)}
+                aria-current={id === current ? 'location' : undefined}
+                className={cx('nav-link', id === current && 'nav-link-active')}
+              >
+                {label}
+              </Link>
+            ))}
+          </div>
+
+          <a href={site.resumeUrl} target="_blank" rel="noreferrer" className="nav-resume hidden lg:inline-flex">
             Résumé <ArrowUpRight size={15} aria-hidden="true" />
           </a>
-        </div>
 
-        <div className="relative lg:hidden">
-          <button
-            ref={toggleRef}
-            type="button"
-            onClick={() => setOpen((value) => !value)}
-            className="inline-flex size-11 items-center justify-center rounded-full border border-line-strong text-bone"
-            aria-label={open ? 'Close menu' : 'Open menu'}
-            aria-expanded={open}
-            aria-controls="mobile-navigation"
-          >
-            {open ? <X size={19} /> : <Menu size={19} />}
-          </button>
+          <div className="nav-mobile lg:hidden">
+            <button
+              ref={toggleRef}
+              type="button"
+              onClick={(event) => {
+                setInstantMenu(event.detail === 0)
+                setOpen((value) => !value)
+              }}
+              className="menu-toggle"
+              aria-label={open ? 'Close menu' : 'Open menu'}
+              aria-expanded={open}
+              aria-controls="mobile-navigation"
+            >
+              <span className="menu-label">{open ? 'Close' : 'Menu'}</span>
+              <span className="menu-icon" aria-hidden="true"><span /><span /></span>
+            </button>
 
-          <div
-            ref={menuRef}
-            id="mobile-navigation"
-            hidden={!open}
-            className="mobile-navigation absolute top-full right-0 mt-3 rounded-2xl border border-line bg-surface p-3 shadow-lg"
-          >
-            <div className="flex flex-col">
-              {links.map(({ id, label, to }) => (
-                <Link
-                  key={id}
-                  to={to}
-                  onClick={() => select(to)}
-                  aria-current={isActive(id) ? 'location' : undefined}
-                  className={cx('nav-link', isActive(id) && 'nav-link-active')}
-                >
-                  {label}
-                </Link>
-              ))}
-              <a href={site.resumeUrl} target="_blank" rel="noreferrer" onClick={() => setOpen(false)} className="text-action mt-1 border-t border-line px-3">
-                Download Résumé <ArrowUpRight size={15} aria-hidden="true" />
-              </a>
+            <div
+              ref={menuRef}
+              id="mobile-navigation"
+              inert={!open}
+              data-open={open}
+              data-instant={instantMenu}
+              className="mobile-navigation"
+            >
+              <div className="flex flex-col">
+                {links.map(({ id, label, to }) => (
+                  <Link
+                    key={id}
+                    to={to}
+                    onClick={(event) => select(event, to)}
+                    aria-current={id === current ? 'location' : undefined}
+                    className={cx('nav-link', id === current && 'nav-link-active')}
+                  >
+                    {label}
+                    <ArrowUpRight size={16} aria-hidden="true" />
+                  </Link>
+                ))}
+                <a href={site.resumeUrl} target="_blank" rel="noreferrer" onClick={() => setOpen(false)} className="nav-mobile-resume">
+                  Download Résumé <ArrowUpRight size={15} aria-hidden="true" />
+                </a>
+              </div>
             </div>
           </div>
-        </div>
-      </nav>
+        </nav>
+      </div>
     </header>
   )
 }

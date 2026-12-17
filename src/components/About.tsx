@@ -28,8 +28,8 @@ export function About() {
       <div className="container-x">
         <SectionHeading eyebrow="About" title="About Me." />
 
-        <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
-          <div className="space-y-5 text-base leading-relaxed text-mist md:text-lg">
+        <div className="section-split">
+          <div className="body-copy space-y-4">
             <p>
               I'm Emmanuel — a Nigerian software engineering graduate with interests spanning{' '}
               <span className="text-fog">software development</span>,{' '}
@@ -39,43 +39,39 @@ export function About() {
             </p>
             <p>
               My technical background includes building websites and applications, working with
-              modern frontend technologies, designing interfaces and experimenting with
-              machine-learning systems.
+              modern frontend technologies, designing interfaces and experimenting with{' '}
+              <span className="whitespace-nowrap">machine-learning systems.</span>
             </p>
             <p>
               I gained practical industry experience during my SIWES placement at{' '}
-              <span className="text-accent">Spectranet Limited</span>, where I worked on website
+              <span className="text-fog">Spectranet Limited</span>, where I worked on website
               maintenance, updates, notifications and popups, digital content, outreach and
               related technology tasks.
             </p>
             <p>
               My final-year project focused on{' '}
-              <span className="text-accent">
+              <span className="text-fog">
                 machine learning for forensic handwriting verification
               </span>
               .
             </p>
           </div>
 
-          <div className="min-w-0">
+          <div className="item-stack">
             {principles.map((p) => (
-              <div key={p.title} className="border-b border-line py-4 first:pt-0">
-                  <h3 className="font-semibold text-bone">{p.title}</h3>
-                  <p className="mt-1 text-sm leading-relaxed text-mist">{p.text}</p>
+              <div key={p.title} className="item-surface item-stack">
+                  <h3 className="item-title">{p.title}</h3>
+                  <p className="body-copy">{p.text}</p>
               </div>
             ))}
           </div>
         </div>
 
-        <dl
-          className="mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line lg:grid-cols-4"
-        >
-          {stats.map((s) => (
-            <div key={s.value} className="bg-ink-2 p-6 md:p-8">
-              <dt className="order-2 mt-1 block font-mono text-xs tracking-widest text-mist uppercase">
-                {s.label}
-              </dt>
-              <dd className="text-xl font-semibold text-bone md:text-2xl">{s.value}</dd>
+        <dl className="item-grid item-grid-even mt-8">
+          {stats.map((fact) => (
+            <div key={fact.value} className="item-surface flex flex-col gap-2">
+              <dt className="meta-text order-2">{fact.label}</dt>
+              <dd className="item-title">{fact.value}</dd>
             </div>
           ))}
         </dl>

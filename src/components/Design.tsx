@@ -35,17 +35,13 @@ export function Design() {
           description="Design work that pairs visual craft with technical implementation."
         />
 
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {designAreas.map((a) => (
-            <div key={a.title}>
-              <div className="group h-full rounded-2xl border border-line bg-surface/60 p-6">
-                <div className="mb-5 inline-flex h-11 w-11 items-center justify-center rounded-xl border border-line bg-ink-2 text-fog">
-                  <a.icon className="h-5 w-5" />
-                </div>
-                <h3 className="font-semibold text-bone">{a.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-mist">{a.text}</p>
-              </div>
-            </div>
+        <div className="item-grid item-grid-even">
+          {designAreas.map((area) => (
+            <article key={area.title} className="item-surface item-stack">
+              <area.icon className="size-6 text-bone" aria-hidden="true" />
+              <h3 className="item-title">{area.title}</h3>
+              <p className="body-copy">{area.text}</p>
+            </article>
           ))}
         </div>
       </div>

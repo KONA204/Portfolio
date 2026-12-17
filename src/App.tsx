@@ -1,54 +1,59 @@
-import { useEffect } from 'react'
-import { Route, Routes, useLocation } from 'react-router-dom'
+import { useEffect, useLayoutEffect, useRef } from 'react'
+import { Outlet, ScrollRestoration, useLocation, useNavigationType } from 'react-router-dom'
 import { Navbar } from './components/Navbar'
 import { Footer } from './components/Footer'
 import { BackToTop } from './components/BackToTop'
 import { DevMode } from './components/DevMode'
-import Home from './pages/Home'
-import { ProjectDetails } from './pages/ProjectDetails'
-import { NotFound } from './pages/NotFound'
+import { ThemeToggle } from './components/ThemeToggle'
+import { PullToRefresh } from './components/PullToRefresh'
+import { arriveAtProjectCover } from './components/projectCoverTransition'
 
-function ScrollToTop() {
-  const { pathname, hash } = useLocation()
+function FocusDestination() {
+  const { pathname, hash, key, state } = useLocation()
+  const navigationType = useNavigationType()
+  const openedCard = useRef<{ slug: string; originKey: string } | null>(null)
 
   useEffect(() => {
-    if (hash) {
-      const id = hash.replace('#', '')
-      const scrollToTarget = () => {
-        const el = document.getElementById(id)
-        if (!el) return false
-        el.scrollIntoView()
-        return true
-      }
-
-      if (scrollToTarget()) return
-
-      window.scrollTo({ top: 0, behavior: 'auto' })
-      const observer = new MutationObserver(() => {
-        if (scrollToTarget()) observer.disconnect()
-      })
-      observer.observe(document.body, { childList: true, subtree: true })
-      return () => observer.disconnect()
+    if (state?.originKey && pathname.startsWith('/projects/')) {
+      openedCard.current = { slug: pathname.split('/').at(-1) ?? '', originKey: state.originKey }
     }
 
-    window.scrollTo({ top: 0, behavior: 'auto' })
-  }, [pathname, hash])
+    if (navigationType === 'POP' && pathname === '/') {
+      if (openedCard.current?.originKey === key) {
+        document.querySelector<HTMLElement>(`[data-project-origin="${CSS.escape(openedCard.current.slug)}"]`)
+          ?.focus({ preventScroll: true })
+      }
+      return
+    }
+
+    if (key === 'default') return
+
+    const target = hash ? document.getElementById(hash.slice(1)) : (
+      state?.fromGallery || state?.focusPage ? document.querySelector<HTMLElement>('main h1') : null
+    )
+    if (target) {
+      target.tabIndex = -1
+      target.focus({ preventScroll: true })
+    }
+  }, [pathname, hash, key, state, navigationType])
 
   return null
 }
 
 export default function App() {
+  const { key } = useLocation()
+  useLayoutEffect(() => { arriveAtProjectCover(key) }, [key])
   return (
     <div className="relative min-h-dvh bg-ink text-fog">
-      <ScrollToTop />
+      <ScrollRestoration getKey={(location) => location.key === 'default' ? location.pathname + location.search + location.hash : location.key} />
+      <FocusDestination />
       <Navbar />
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/projects/:slug" element={<ProjectDetails />} />
-        <Route path="*" element={<NotFound />} />
-      </Routes>
-      <Footer />
+      <PullToRefresh>
+        <Outlet />
+        <Footer />
+      </PullToRefresh>
       <BackToTop />
+      <ThemeToggle />
       <DevMode />
     </div>
   )

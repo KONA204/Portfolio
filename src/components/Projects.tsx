@@ -6,13 +6,9 @@ export function Projects() {
   return (
     <section id="projects" className="content-section">
       <div className="container-x">
-        <SectionHeading
-          eyebrow="Projects"
-          title="Selected work."
-          description="A selection of projects across web development, design and interactive concepts."
-        />
+        <SectionHeading eyebrow="Projects" title="Selected work" />
 
-        <div className="grid gap-x-8 gap-y-10 md:grid-cols-2">
+        <div className="item-grid item-grid-even">
           {projects.map((project) => <ProjectCard key={project.slug} project={project} />)}
         </div>
       </div>

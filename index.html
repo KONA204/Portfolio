@@ -5,6 +5,17 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#f7f5ef" />
+    <script>
+      (() => {
+        let theme
+        try { theme = localStorage.getItem('portfolio-theme') } catch {}
+        if (theme !== 'dark' && theme !== 'light') {
+          theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+        }
+        document.documentElement.dataset.theme = theme
+        if (theme === 'dark') document.querySelector('meta[name="theme-color"]').content = '#181715'
+      })()
+    </script>
     <meta name="description" content="Emmanuel Idowu is a software engineer focused on web development, UI/UX design and machine learning, building modern digital experiences and intelligent technology solutions." />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Emmanuel Idowu — Software Engineer" />

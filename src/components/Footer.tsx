@@ -13,13 +13,13 @@ export function Footer() {
 
   return (
     <footer className="relative border-t border-line">
-      <div className="container-x py-14 md:py-20">
+      <div className="container-x footer-content">
         <div className="flex flex-col items-start justify-between gap-10 md:flex-row">
           <div className="max-w-sm">
-            <p className="font-mono text-sm font-semibold tracking-[0.28em] text-bone">
+            <p className="item-title">
               {site.name.toUpperCase()}
             </p>
-            <p className="mt-3 text-sm leading-relaxed text-mist">
+            <p className="body-copy mt-3">
               Software Engineer building digital experiences with code & design.
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -27,7 +27,7 @@ export function Footer() {
               <a
                 href={`mailto:${site.email}`}
                 aria-label="Email"
-                className="inline-flex size-11 items-center justify-center rounded-lg border border-line bg-surface text-mist hover:border-accent/60 hover:text-accent"
+                className="footer-icon inline-flex size-11 items-center justify-center rounded-lg border border-line bg-surface text-mist hover:border-accent/60 hover:text-accent"
               >
                 <Mail className="h-4 w-4" />
               </a>
@@ -41,7 +41,7 @@ export function Footer() {
                     target="_blank"
                     rel="noreferrer"
                     aria-label={s.label}
-                    className="inline-flex size-11 items-center justify-center rounded-lg border border-line bg-surface text-mist hover:border-accent/60 hover:text-accent"
+                    className="footer-icon inline-flex size-11 items-center justify-center rounded-lg border border-line bg-surface text-mist hover:border-accent/60 hover:text-accent"
                   >
                     <Icon className="h-4 w-4" />
                   </a>
@@ -61,8 +61,8 @@ export function Footer() {
         </div>
 
         <div className="mt-14 flex flex-col items-start justify-between gap-3 border-t border-line pt-6 sm:flex-row sm:items-center">
-          <p className="font-mono text-xs text-mist">© {new Date().getFullYear()} {site.name}. All rights reserved.</p>
-          <p className="font-mono text-xs text-mist">Built with React & Tailwind CSS.</p>
+          <p className="meta-text text-mist">© {new Date().getFullYear()} {site.name}. All rights reserved.</p>
+          <p className="meta-text text-mist">Built with React & Tailwind CSS.</p>
         </div>
       </div>
     </footer>

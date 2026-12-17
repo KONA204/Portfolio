@@ -33,7 +33,7 @@ export const featuredProject: Project = {
   description:
     'A machine-learning system designed to help verify whether handwriting samples originate from the same writer.',
   longDescription:
-    'A final-year research project that combines classical feature extraction with deep learning to answer one forensic question: do two handwriting samples belong to the same writer? The system processes, preprocesses and compares handwriting samples using a Siamese-style architecture over a dataset of 2,640 handwriting samples.',
+    'A final-year research project that combines classical feature extraction with deep learning to answer one forensic question: do two handwriting samples belong to the same writer? The system preprocesses and compares handwriting samples using a Siamese-style architecture over a dataset of 2,640 handwriting samples.',
   technologies: ['Python', 'OpenCV', 'TensorFlow', 'PyTorch', 'MediaPipe', 'CNN', 'Siamese Networks', 'HOG', 'LBP'],
   image: { from: '#1c2320', via: '#20291f', to: '#101312', glyph: 'EI' },
   featured: true,
@@ -117,7 +117,7 @@ export const projects: Project[] = [
     description:
       'Modern developer portfolio demonstrating frontend development, responsive design and restrained animation.',
     longDescription:
-      'This very site. A premium dark developer portfolio built with React, TypeScript and Tailwind CSS — featuring a command palette, project case studies, and carefully tuned motion.',
+      'This portfolio uses React, TypeScript, Tailwind CSS and GSAP. It includes project case studies and a keyboard-accessible command palette.',
     technologies: ['React', 'JavaScript', 'Tailwind CSS'],
     image: { from: '#1e2030', via: '#252840', to: '#101117', glyph: '◧' },
     github: '',

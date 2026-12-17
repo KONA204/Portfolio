@@ -1,6 +1,7 @@
 import { ArrowUpRight } from 'lucide-react'
 import { GithubIcon } from './BrandIcons'
 import { site } from '../data/site'
+import { SectionHeading } from './SectionHeading'
 
 export function GitHubSection() {
   const gh = site.socials.github
@@ -9,26 +10,15 @@ export function GitHubSection() {
   return (
     <section id="github" className="content-section">
       <div className="container-x">
-        <a
-          href={gh.url}
-          target="_blank"
-          rel="noreferrer"
-          className="group relative block overflow-hidden rounded-3xl border border-line bg-surface/40 p-8 hover:border-accent/40 md:p-14"
-        >
-          <div className="relative flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
-            <div>
-              <div className="mb-5 inline-flex h-14 w-14 items-center justify-center rounded-2xl border border-accent/25 bg-accent-soft text-accent">
-                <GithubIcon className="h-7 w-7" />
-              </div>
-              <h2 className="section-title">GitHub</h2>
-              <p className="mt-3 max-w-md text-base leading-relaxed text-mist">
-                Building, experimenting, learning and occasionally breaking things.
-              </p>
-              <p className="mt-2 font-mono text-sm text-mist">@{gh.handle}</p>
+        <a href={gh.url} target="_blank" rel="noreferrer" className="group block">
+          <SectionHeading eyebrow={`@${gh.handle}`} title="GitHub" revealTitleOnly />
+          <div className="item-surface flex flex-wrap items-center justify-between gap-4">
+            <div className="flex min-w-0 items-start gap-3">
+              <GithubIcon className="mt-1 size-6 shrink-0 text-bone" aria-hidden="true" />
+              <p className="body-copy">Building, experimenting, learning and occasionally breaking things.</p>
             </div>
-            <span className="inline-flex items-center gap-2 rounded-full border border-line-strong bg-surface px-6 py-3 text-sm font-semibold text-bone group-hover:border-accent/60 group-hover:text-accent">
-              View GitHub
-              <ArrowUpRight className="h-4 w-4" />
+            <span className="text-action text-bone group-hover:underline">
+              View GitHub <ArrowUpRight className="size-4" aria-hidden="true" />
             </span>
           </div>
         </a>
