@@ -1,4 +1,3 @@
-import { useReducedMotion } from 'framer-motion'
 import { useEffect, useState } from 'react'
 
 export function useScrolled(threshold = 8): boolean {
@@ -10,13 +9,4 @@ export function useScrolled(threshold = 8): boolean {
     return () => window.removeEventListener('scroll', onScroll)
   }, [threshold])
   return scrolled
-}
-
-export function usePrefersReducedMotion(): boolean {
-  return useReducedMotion() ?? false
-}
-
-export function scrollToId(id: string) {
-  const el = document.getElementById(id)
-  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
 }

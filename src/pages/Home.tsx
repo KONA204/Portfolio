@@ -1,28 +1,21 @@
-import { Suspense, lazy, useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import { Hero } from '../components/Hero'
-
-const About = lazy(() => import('../components/About').then((m) => ({ default: m.About })))
-const Skills = lazy(() => import('../components/Skills').then((m) => ({ default: m.Skills })))
-const FeaturedProject = lazy(() =>
-  import('../components/FeaturedProject').then((m) => ({ default: m.FeaturedProject })),
-)
-const Projects = lazy(() => import('../components/Projects').then((m) => ({ default: m.Projects })))
-const Experience = lazy(() =>
-  import('../components/Experience').then((m) => ({ default: m.Experience })),
-)
-const Design = lazy(() => import('../components/Design').then((m) => ({ default: m.Design })))
-const Education = lazy(() =>
-  import('../components/Education').then((m) => ({ default: m.Education })),
-)
-const GitHubSection = lazy(() =>
-  import('../components/GitHubSection').then((m) => ({ default: m.GitHubSection })),
-)
-const Resume = lazy(() => import('../components/Resume').then((m) => ({ default: m.Resume })))
-const Contact = lazy(() => import('../components/Contact').then((m) => ({ default: m.Contact })))
-
-const lazySection = (node: React.ReactNode) => <Suspense fallback={null}>{node}</Suspense>
+import { About } from '../components/About'
+import { Skills } from '../components/Skills'
+import { FeaturedProject } from '../components/FeaturedProject'
+import { Projects } from '../components/Projects'
+import { Experience } from '../components/Experience'
+import { Design } from '../components/Design'
+import { Education } from '../components/Education'
+import { GitHubSection } from '../components/GitHubSection'
+import { Resume } from '../components/Resume'
+import { Contact } from '../components/Contact'
+import { usePortfolioMotion } from '../hooks/usePortfolioMotion'
 
 export default function Home() {
+  const main = useRef<HTMLElement>(null)
+  usePortfolioMotion(main)
+
   useEffect(() => {
     document.title = 'Emmanuel Idowu — Software Engineer'
 
@@ -46,18 +39,18 @@ export default function Home() {
   }, [])
 
   return (
-    <main>
+    <main ref={main} className="home-page">
       <Hero />
-      {lazySection(<About />)}
-      {lazySection(<Skills />)}
-      {lazySection(<FeaturedProject />)}
-      {lazySection(<Projects />)}
-      {lazySection(<Experience />)}
-      {lazySection(<Design />)}
-      {lazySection(<Education />)}
-      {lazySection(<GitHubSection />)}
-      {lazySection(<Resume />)}
-      {lazySection(<Contact />)}
+      <FeaturedProject />
+      <Projects />
+      <About />
+      <Skills />
+      <Experience />
+      <Design />
+      <Education />
+      <GitHubSection />
+      <Resume />
+      <Contact />
     </main>
   )
 }

@@ -1,22 +1,23 @@
 import { experiences } from '../data/experience'
-import { Reveal } from './Reveal'
 import { SectionHeading } from './SectionHeading'
 
 export function Experience() {
   return (
-    <section id="experience" className="relative scroll-mt-20 py-20 md:py-28">
+    <section id="experience" className="content-section">
       <div className="container-x">
         <SectionHeading
-          eyebrow="03 · Experience"
+          eyebrow="Experience"
           title="Industry experience."
           description="Hands-on work from my SIWES industrial placement."
         />
 
         <div className="relative">
-          <div className="absolute top-2 bottom-2 left-[7px] w-px bg-gradient-to-b from-accent/60 via-line to-transparent md:left-[9px]" />
+          <div className="absolute top-2 bottom-2 left-[7px] w-px md:left-[9px]">
+            <span className="block h-full w-full bg-gradient-to-b from-accent/60 via-line to-transparent" />
+          </div>
 
           {experiences.map((exp) => (
-            <Reveal key={exp.company} className="relative mb-8 pl-10 md:pl-14">
+            <div key={exp.company} className="relative mb-8 pl-10 md:pl-14">
               <span className="absolute top-1.5 left-0 flex h-4 w-4 items-center justify-center md:h-5 md:w-5">
                 <span className="h-2.5 w-2.5 rounded-full bg-accent ring-4 ring-accent/20 md:h-3 md:w-3" />
               </span>
@@ -54,7 +55,7 @@ export function Experience() {
                   ))}
                 </ul>
               </div>
-            </Reveal>
+            </div>
           ))}
         </div>
       </div>

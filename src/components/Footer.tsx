@@ -27,7 +27,7 @@ export function Footer() {
               <a
                 href={`mailto:${site.email}`}
                 aria-label="Email"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-line bg-surface text-mist transition-colors hover:border-accent/60 hover:text-accent"
+                className="inline-flex size-11 items-center justify-center rounded-lg border border-line bg-surface text-mist hover:border-accent/60 hover:text-accent"
               >
                 <Mail className="h-4 w-4" />
               </a>
@@ -41,7 +41,7 @@ export function Footer() {
                     target="_blank"
                     rel="noreferrer"
                     aria-label={s.label}
-                    className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-line bg-surface text-mist transition-colors hover:border-accent/60 hover:text-accent"
+                    className="inline-flex size-11 items-center justify-center rounded-lg border border-line bg-surface text-mist hover:border-accent/60 hover:text-accent"
                   >
                     <Icon className="h-4 w-4" />
                   </a>
@@ -50,13 +50,13 @@ export function Footer() {
             </div>
           </div>
 
-          <nav className="grid grid-cols-2 gap-x-12 gap-y-2.5" aria-label="Footer">
-            <Link to="/" className="text-sm text-mist transition-colors hover:text-accent">Home</Link>
-            <Link to="/#about" className="text-sm text-mist transition-colors hover:text-accent">About</Link>
-            <Link to="/#skills" className="text-sm text-mist transition-colors hover:text-accent">Skills</Link>
-            <Link to="/#projects" className="text-sm text-mist transition-colors hover:text-accent">Projects</Link>
-            <Link to="/#experience" className="text-sm text-mist transition-colors hover:text-accent">Experience</Link>
-            <Link to="/#contact" className="text-sm text-mist transition-colors hover:text-accent">Contact</Link>
+          <nav className="grid grid-cols-2 gap-x-12" aria-label="Footer">
+            <Link to="/" className="text-action text-mist">Home</Link>
+            <Link to="/#about" className="text-action text-mist">About</Link>
+            <Link to="/#skills" className="text-action text-mist">Skills</Link>
+            <Link to="/#projects" className="text-action text-mist">Projects</Link>
+            <Link to="/#experience" className="text-action text-mist">Experience</Link>
+            <Link to="/#contact" className="text-action text-mist">Contact</Link>
           </nav>
         </div>
 

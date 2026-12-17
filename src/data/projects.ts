@@ -192,7 +192,7 @@ export const projects: Project[] = [
 ]
 
 export function getProject(slug: string): Project | undefined {
-  return projects.find((p) => p.slug === slug)
+  return getAllProjects().find((p) => p.slug === slug)
 }
 
 export function getAllProjects(): Project[] {

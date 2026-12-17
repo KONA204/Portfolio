@@ -3,9 +3,7 @@ import { Route, Routes, useLocation } from 'react-router-dom'
 import { Navbar } from './components/Navbar'
 import { Footer } from './components/Footer'
 import { BackToTop } from './components/BackToTop'
-import { ScrollProgress } from './components/ScrollProgress'
 import { DevMode } from './components/DevMode'
-import { CrackBackground } from './components/CrackBackground'
 import Home from './pages/Home'
 import { ProjectDetails } from './pages/ProjectDetails'
 import { NotFound } from './pages/NotFound'
@@ -16,12 +14,23 @@ function ScrollToTop() {
   useEffect(() => {
     if (hash) {
       const id = hash.replace('#', '')
-      const el = document.getElementById(id)
-      if (el) {
+      const scrollToTarget = () => {
+        const el = document.getElementById(id)
+        if (!el) return false
         el.scrollIntoView()
-        return
+        return true
       }
+
+      if (scrollToTarget()) return
+
+      window.scrollTo({ top: 0, behavior: 'auto' })
+      const observer = new MutationObserver(() => {
+        if (scrollToTarget()) observer.disconnect()
+      })
+      observer.observe(document.body, { childList: true, subtree: true })
+      return () => observer.disconnect()
     }
+
     window.scrollTo({ top: 0, behavior: 'auto' })
   }, [pathname, hash])
 
@@ -30,10 +39,8 @@ function ScrollToTop() {
 
 export default function App() {
   return (
-    <div className="relative min-h-screen bg-ink text-fog">
-      <CrackBackground />
+    <div className="relative min-h-dvh bg-ink text-fog">
       <ScrollToTop />
-      <ScrollProgress />
       <Navbar />
       <Routes>
         <Route path="/" element={<Home />} />

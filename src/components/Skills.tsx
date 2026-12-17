@@ -1,22 +1,21 @@
 import { skillCategories } from '../data/skills'
-import { Reveal } from './Reveal'
 import { SectionHeading } from './SectionHeading'
 
 export function Skills() {
   return (
-    <section id="skills" className="relative scroll-mt-20 py-20 md:py-28">
+    <section id="skills" className="content-section">
       <div className="container-x">
         <SectionHeading
-          eyebrow="02 · Skills"
+          eyebrow="Skills"
           title="The technologies I work with."
           description="A practical snapshot of the tools and technologies I've used to build, design and experiment."
         />
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {skillCategories.map((cat, i) => (
-            <Reveal key={cat.name} delay={i * 0.06}>
-              <div className="h-full rounded-2xl border border-line bg-surface/60 p-6 transition-colors hover:border-accent/40">
-                <p className="mb-4 font-mono text-xs tracking-widest text-accent uppercase">
+          {skillCategories.map((cat) => (
+            <div key={cat.name}>
+              <div className="h-full rounded-2xl border border-line bg-surface/60 p-6">
+                <p className="mb-4 font-mono text-xs tracking-widest text-mist uppercase">
                   {cat.name}
                 </p>
                 <ul className="flex flex-wrap gap-2">
@@ -30,7 +29,7 @@ export function Skills() {
                   ))}
                 </ul>
               </div>
-            </Reveal>
+            </div>
           ))}
         </div>
       </div>

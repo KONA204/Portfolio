@@ -4,7 +4,6 @@ import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react'
 import { GithubIcon } from '../components/BrandIcons'
 import { getAllProjects, getProject } from '../data/projects'
 import { ProjectVisual } from '../components/ProjectVisual'
-import { Reveal } from '../components/Reveal'
 import { NotFound } from './NotFound'
 
 function PipelineCard({ steps }: { steps: string[] }) {
@@ -71,34 +70,32 @@ export function ProjectDetails() {
   const pipelineSection = project.caseStudy?.find((s) => s.heading === 'System Architecture')
 
   return (
-    <main className="pt-28 pb-20 md:pt-36">
+    <main className="detail-page">
       <div className="container-x">
-        <Reveal>
-          <Link
-            to="/#projects"
-            className="inline-flex items-center gap-2 font-mono text-sm text-mist transition-colors hover:text-accent"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            Back to projects
-          </Link>
-        </Reveal>
+        <Link
+          to="/#projects"
+          className="inline-flex items-center gap-2 font-mono text-sm text-mist hover:text-accent"
+        >
+          <ArrowLeft className="h-4 w-4" />
+          Back to projects
+        </Link>
 
-        <Reveal delay={0.05}>
-          <p className="mt-8 font-mono text-xs tracking-widest text-accent uppercase">{project.category}</p>
-          <h1 className="mt-3 max-w-4xl text-3xl font-bold leading-tight tracking-tight text-bone text-balance sm:text-4xl md:text-5xl">
-            {project.title}
-          </h1>
-          {project.disclaimer && (
-            <p className="mt-4 inline-block rounded-lg border border-line bg-surface/60 px-3 py-1.5 font-mono text-xs text-mist">
-              {project.disclaimer}
-            </p>
-          )}
-          <p className="mt-6 max-w-3xl text-lg leading-relaxed text-mist">{project.longDescription}</p>
-        </Reveal>
+        <p className="mt-8 font-mono text-xs tracking-widest text-mist uppercase">{project.category}</p>
+        <h1 className="detail-title">
+          {project.title}
+        </h1>
+        {project.disclaimer && (
+          <p className="mt-4 inline-block rounded-lg border border-line bg-surface/60 px-3 py-1.5 font-mono text-xs text-mist">
+            {project.disclaimer}
+          </p>
+        )}
+        <p className="mt-6 max-w-3xl text-lg leading-relaxed text-mist">{project.longDescription}</p>
 
-        <Reveal delay={0.1} className="mt-10">
-          <ProjectVisual image={project.image} title={project.title} className="aspect-[16/9] rounded-2xl md:aspect-[21/9]" />
-        </Reveal>
+        <ProjectVisual
+          project={project}
+          eager
+          className="mt-10 aspect-[16/10] rounded-2xl md:aspect-[2/1]"
+        />
 
         <div className="mt-12 grid gap-6 lg:grid-cols-[1fr_320px]">
           <div className="min-w-0">
@@ -141,14 +138,14 @@ export function ProjectDetails() {
               </div>
             )}
 
-            <Reveal className="mt-12">
+            <div className="mt-12">
               <div className="flex flex-wrap items-center gap-4 rounded-2xl border border-line bg-surface/60 p-6">
                 {project.github && (
                   <a
                     href={project.github}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-ink transition-colors hover:bg-accent-2"
+                    className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-white hover:bg-accent-2"
                   >
                     <GithubIcon className="h-4 w-4" />
                     Source Code
@@ -159,7 +156,7 @@ export function ProjectDetails() {
                     href={project.liveDemo}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full border border-line-strong bg-surface px-6 py-3 text-sm font-semibold text-bone transition-colors hover:border-accent/60 hover:text-accent"
+                    className="inline-flex items-center gap-2 rounded-full border border-line-strong bg-surface px-6 py-3 text-sm font-semibold text-bone hover:border-accent/60 hover:text-accent"
                   >
                     Live Demo
                     <ArrowUpRight className="h-4 w-4" />
@@ -167,13 +164,13 @@ export function ProjectDetails() {
                 )}
                 <Link
                   to="/#projects"
-                  className="ml-auto inline-flex items-center gap-2 font-mono text-sm text-mist transition-colors hover:text-accent"
+                  className="ml-auto inline-flex items-center gap-2 font-mono text-sm text-mist hover:text-accent"
                 >
                   More projects
                   <ArrowRight className="h-4 w-4" />
                 </Link>
               </div>
-            </Reveal>
+            </div>
           </div>
 
           <aside className="lg:sticky lg:top-24 lg:self-start">
@@ -203,11 +200,11 @@ export function ProjectDetails() {
               <Link
                 key={p.slug}
                 to={`/projects/${p.slug}`}
-                className="group rounded-2xl border border-line bg-surface/60 p-4 transition-colors hover:border-accent/50"
+                className="group rounded-2xl border border-line bg-surface/60 p-4 hover:border-accent/50"
               >
-                <ProjectVisual image={p.image} title={p.title} className="aspect-[16/10] rounded-xl" />
-                <p className="mt-4 font-mono text-[11px] tracking-widest text-accent uppercase">{p.category}</p>
-                <h3 className="mt-1.5 font-semibold text-bone transition-colors group-hover:text-accent">{p.title}</h3>
+                <ProjectVisual project={p} className="aspect-[16/10] rounded-xl" />
+                <p className="mt-4 font-mono text-[11px] tracking-widest text-mist uppercase">{p.category}</p>
+                <h3 className="mt-1.5 font-semibold text-bone group-hover:text-accent">{p.title}</h3>
               </Link>
             ))}
           </div>
