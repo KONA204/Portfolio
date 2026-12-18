@@ -5,6 +5,7 @@ import { site } from '../data/site'
 import { scrollBehavior, useScrollDirection } from '../hooks/useScroll'
 import { useActiveSection } from '../hooks/useActiveSection'
 import { cx } from '../utils/cx'
+import { ThemeToggle } from './ThemeToggle'
 import './Navbar.css'
 
 const links = [
@@ -133,11 +134,11 @@ export function Navbar() {
             ))}
           </div>
 
-          <a href={site.resumeUrl} target="_blank" rel="noreferrer" className="nav-resume hidden lg:inline-flex">
-            Résumé <ArrowUpRight size={15} aria-hidden="true" />
-          </a>
-
-          <div className="nav-mobile lg:hidden">
+          <div className="nav-actions">
+            <ThemeToggle />
+            <a href={site.resumeUrl} target="_blank" rel="noreferrer" className="nav-resume hidden lg:inline-flex">
+              Résumé <ArrowUpRight size={15} aria-hidden="true" />
+            </a>
             <button
               ref={toggleRef}
               type="button"

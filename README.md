@@ -21,6 +21,10 @@ A premium, dark, responsive developer portfolio built with **React, TypeScript, 
 - Working contact form (Formspree), validated with success/error states
 - Résumé download, SEO metadata, sitemap, robots.txt, structured data
 
+## Theme switch
+
+Preserve the full-screen, oil-like wipe when switching between light and dark mode. The irregular wipe starts at the toggle and spreads across the screen in both directions. Switch instantly when reduced motion is enabled.
+
 ## Getting started
 
 ```bash

@@ -4,7 +4,6 @@ import { Navbar } from './components/Navbar'
 import { Footer } from './components/Footer'
 import { BackToTop } from './components/BackToTop'
 import { DevMode } from './components/DevMode'
-import { ThemeToggle } from './components/ThemeToggle'
 import { PullToRefresh } from './components/PullToRefresh'
 import { arriveAtProjectCover } from './components/projectCoverTransition'
 
@@ -53,7 +52,6 @@ export default function App() {
         <Footer />
       </PullToRefresh>
       <BackToTop />
-      <ThemeToggle />
       <DevMode />
     </div>
   )

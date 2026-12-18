@@ -621,23 +621,13 @@ body {
   --card-shadow: 0 4px 18px rgb(0 0 0 / 0.18);
 }
 
-.theme-toggle {
-  left: max(1rem, env(safe-area-inset-left));
-  bottom: max(1rem, env(safe-area-inset-bottom));
-  box-shadow: var(--card-shadow);
-}
-
-.theme-toggle svg {
-  position: absolute;
-}
-
 .theme-sun,
-.theme-toggle[aria-pressed="true"] .theme-moon {
+.theme-toggle[data-dark="true"] .theme-moon {
   opacity: 0;
   transform: scale(0.7) rotate(-32deg);
 }
 
-.theme-toggle[aria-pressed="true"] .theme-sun {
+.theme-toggle[data-dark="true"] .theme-sun {
   opacity: 1;
   transform: none;
 }

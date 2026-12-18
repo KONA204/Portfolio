@@ -58,6 +58,11 @@
   white-space: nowrap;
 }
 
+.site-brand > span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 .nav-monogram {
   display: grid;
   width: 2rem;
@@ -122,8 +127,16 @@
 
 .nav-marker[data-visible="true"] { opacity: 1; }
 
+.nav-actions {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.375rem;
+}
+
 .nav-resume,
-.menu-toggle {
+.menu-toggle,
+.theme-toggle {
   min-height: 44px;
   flex-shrink: 0;
   align-items: center;
@@ -140,6 +153,23 @@
 
 .nav-resume svg { color: var(--nav-copper); }
 
+.theme-toggle {
+  display: inline-flex;
+  min-width: 44px;
+  padding-inline: 0;
+}
+
+.theme-icons {
+  position: relative;
+  display: grid;
+  width: 18px;
+  height: 18px;
+  place-items: center;
+  color: var(--nav-copper);
+}
+
+.theme-icons svg { position: absolute; }
+.theme-label { display: none; }
 .menu-toggle { display: inline-flex; }
 
 .menu-label { min-width: 2.3rem; text-align: left; }
@@ -219,13 +249,21 @@
   }
 
   .site-brand { justify-self: start; }
-  .nav-resume { justify-self: end; }
+  .nav-actions { justify-self: end; }
+  .menu-toggle,
+  .mobile-navigation { display: none; }
+}
+
+@media (min-width: 80rem) {
+  .theme-toggle { padding-inline: 0.75rem; }
+  .theme-label { display: inline; }
 }
 
 @media (hover: hover) and (pointer: fine) {
   .site-header .nav-link:hover { color: var(--nav-cream); }
   .nav-resume:hover,
-  .menu-toggle:hover { background: rgb(255 235 213 / 0.11); }
+  .menu-toggle:hover,
+  .theme-toggle:hover { background: rgb(255 235 213 / 0.11); }
 }
 
 @media (prefers-reduced-motion: no-preference) {
