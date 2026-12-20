@@ -1,8 +1,15 @@
 type CoverSource = { src: string; width: number }
 
+const screenshotRatios: Partial<Record<string, number>> = {
+  'ecommerce-platform': 2874 / 1657,
+  'food-delivery-platform': 2879 / 1540,
+  sportscentral: 2879 / 1561,
+}
+
 export function projectCover(slug: string) {
   const base = `/project-covers/${slug}`
-  const widths = slug === 'personal-portfolio'
+  const screenshotRatio = screenshotRatios[slug]
+  const widths = screenshotRatio || slug === 'personal-portfolio'
     ? [320, 640, 1280, 2560]
     : slug === 'forensic-handwriting-verification'
       ? [320, 640, 1200, 1536]
@@ -10,13 +17,13 @@ export function projectCover(slug: string) {
   const original = widths.length === 2 ? 508 : widths[2]
   const sources: CoverSource[] = widths.map((width) => ({
     width,
-    src: `${base}${width === original ? '' : `-${width}`}.webp`,
+    src: screenshotRatio ? `${base}-${width}.jpg` : `${base}${width === original ? '' : `-${width}`}.webp`,
   }))
   const largest = sources[sources.length - 1]
-  const ratio = slug === 'personal-portfolio' ? 1.6 : slug === 'forensic-handwriting-verification' ? 1.5 : 1
+  const ratio = screenshotRatio ?? (slug === 'personal-portfolio' ? 1.6 : slug === 'forensic-handwriting-verification' ? 1.5 : 1)
 
   return {
-    src: `${base}.webp`,
+    src: sources.find(({ width }) => width === original)!.src,
     srcSet: sources.map(({ src, width }) => `${src} ${width}w`).join(', '),
     sources,
     largest,

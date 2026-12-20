@@ -150,15 +150,15 @@ export const projects: Project[] = [
     liveDemo: '',
   },
   {
-    slug: 'kona',
-    title: 'KONA',
-    category: 'Business Website · Concept',
+    slug: 'sportscentral',
+    title: 'SportsCentral',
+    category: 'Sports News Website',
     description:
-      'A business website concept focused on premium visual presentation and responsive web design.',
+      'A sports news homepage with featured stories, search and headlines grouped by sport.',
     longDescription:
-      'A polished business website concept emphasizing strong visual hierarchy, generous spacing and fully responsive layouts across every viewport.',
-    technologies: ['HTML', 'CSS', 'JavaScript'],
-    image: { from: '#1a2520', via: '#22332a', to: '#0e1210', glyph: 'K' },
+      'I created SportsCentral to help fans find stories about the sports they follow. I paired a lead story with a second headline and organized the latest coverage into cards with sport labels and reading times.',
+    technologies: [],
+    image: { from: '#eaf2fb', via: '#ffffff', to: '#d7e5f3', glyph: 'S' },
     github: '',
     liveDemo: '',
   },

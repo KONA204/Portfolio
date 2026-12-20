@@ -34,9 +34,11 @@ export function ProjectCard({ project }: { project: Project }) {
       </Link>
 
       <div className="project-meta">
-        <ul aria-label="Technologies" className="flex flex-wrap gap-x-3 gap-y-1">
-          {project.technologies.map((technology) => <li key={technology}>{technology}</li>)}
-        </ul>
+        {(project.technologies.length > 0) && (
+          <ul aria-label="Technologies" className="flex flex-wrap gap-x-3 gap-y-1">
+            {project.technologies.map((technology) => <li key={technology}>{technology}</li>)}
+          </ul>
+        )}
         {project.github && (
           <a href={project.github} target="_blank" rel="noreferrer" className="text-action">
             <GithubIcon className="size-4" /> GitHub

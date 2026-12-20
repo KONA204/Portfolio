@@ -177,24 +177,26 @@ export function ProjectDetails() {
             </div>
           )}
 
-          <aside className={project.caseStudy ? 'lg:sticky lg:top-24 lg:self-start' : 'max-w-3xl'}>
-            <div className="item-stack">
-              <div className="item-surface item-stack">
-                <h2 className="item-title">Technology</h2>
-                <div className="flex flex-wrap gap-2">
-                  {project.technologies.map((t) => (
-                    <span key={t} className="meta-text">
-                      {t}
-                    </span>
-                  ))}
+          {(project.technologies.length > 0 || pipelineSection) && (
+            <aside className={project.caseStudy ? 'lg:sticky lg:top-24 lg:self-start' : 'max-w-3xl'}>
+              <div className="item-stack">
+                <div className="item-surface item-stack">
+                  <h2 className="item-title">Technology</h2>
+                  <div className="flex flex-wrap gap-2">
+                    {project.technologies.map((t) => (
+                      <span key={t} className="meta-text">
+                        {t}
+                      </span>
+                    ))}
+                  </div>
                 </div>
-              </div>
 
-              {pipelineSection && pipelineSection.list && (
-                <PipelineCard steps={pipelineSection.list} />
-              )}
-            </div>
-          </aside>
+                {pipelineSection && pipelineSection.list && (
+                  <PipelineCard steps={pipelineSection.list} />
+                )}
+              </div>
+            </aside>
+          )}
         </div>
 
         <section className="related-section">
