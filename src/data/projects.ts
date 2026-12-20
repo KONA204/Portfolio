@@ -34,7 +34,7 @@ export const featuredProject: Project = {
     'A machine-learning system designed to help verify whether handwriting samples originate from the same writer.',
   longDescription:
     'A final-year research project that combines classical feature extraction with deep learning to answer one forensic question: do two handwriting samples belong to the same writer? The system preprocesses and compares handwriting samples using a Siamese-style architecture over a dataset of 2,640 handwriting samples.',
-  technologies: ['Python', 'OpenCV', 'TensorFlow', 'PyTorch', 'MediaPipe', 'CNN', 'Siamese Networks', 'HOG', 'LBP'],
+  technologies: ['Python', 'OpenCV', 'TensorFlow', 'PyTorch'],
   image: { from: '#1c2320', via: '#20291f', to: '#101312', glyph: 'EI' },
   featured: true,
   caseStudy: [
@@ -66,7 +66,7 @@ export const featuredProject: Project = {
     {
       heading: 'Technology',
       body: [],
-      list: ['Python', 'OpenCV', 'TensorFlow / PyTorch', 'MediaPipe', 'CNNs', 'Siamese Networks', 'HOG', 'LBP'],
+      list: ['Python', 'OpenCV', 'TensorFlow', 'PyTorch'],
     },
     {
       heading: 'System Architecture',
