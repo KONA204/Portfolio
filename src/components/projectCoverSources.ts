@@ -3,6 +3,7 @@ type CoverSource = { src: string; width: number }
 const screenshotRatios: Partial<Record<string, number>> = {
   'ecommerce-platform': 2874 / 1657,
   'food-delivery-platform': 2879 / 1540,
+  'nike-ecommerce-concept': 2857 / 1623,
   sportscentral: 2879 / 1561,
 }
 
