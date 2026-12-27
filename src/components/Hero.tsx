@@ -31,10 +31,10 @@ export function Hero() {
               </Link>
             </div>
           </div>
-        </div>
-        <div className="hero-foot">
-          <span>{site.location}</span>
-          <StatusBadge />
+          <div className="hero-foot">
+            <span>{site.location}</span>
+            <StatusBadge />
+          </div>
         </div>
       </div>
     </section>

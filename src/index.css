@@ -120,16 +120,15 @@ body {
 
 .hero {
   display: grid;
-  align-items: center;
   min-height: min(34rem, 74dvh);
-  padding-block: calc(var(--header-height) + clamp(2.8rem, 7.5vw, 6rem)) clamp(1.3rem, 3vw, 2.25rem);
+  padding-top: calc(var(--header-height) + clamp(1.5rem, 3vw, 3rem));
   background: var(--hero-bg);
   color: var(--hero-ink);
 }
 
 .hero-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 38%;
+  grid-template-columns: minmax(0, 1fr) 42%;
   column-gap: 2%;
   align-items: center;
 }
@@ -137,9 +136,12 @@ body {
 .hero-portrait {
   mask: url("/emmanuel-silhouette.svg") center / 100% 100% no-repeat;
   grid-area: 1 / 2;
-  align-self: center;
+  align-self: end;
   width: 100%;
+  height: auto;
 }
+
+.hero-copy { padding-block: 2.5rem; }
 
 .hero-role {
   align-self: end;
@@ -190,8 +192,7 @@ body {
 }
 
 .hero-foot {
-  grid-column: 1 / -1;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: 0.45rem 1rem;
   margin-top: clamp(2.3rem, 5vw, 3.6rem);
   padding-top: 0.9rem;
@@ -514,15 +515,21 @@ body {
   .hero { min-height: auto; padding-bottom: 1.75rem; }
 
   .hero-layout {
-    grid-template-columns: minmax(0, 1fr) 43%;
-    grid-template-rows: auto auto auto auto;
-    align-items: center;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    text-align: center;
+    row-gap: 1.5rem;
   }
-  .hero-copy { display: contents; }
-  .hero-portrait { grid-row: 1 / 3; }
-  .hero-role { font-size: clamp(0.625rem, 2.6vw, 0.75rem); }
-  .hero-title { font-size: 12vw; align-self: start; }
-  .hero-intro { grid-column: 1 / -1; }
+  .hero-portrait {
+    grid-area: auto;
+    width: min(60vw, 20rem);
+  }
+  .hero-copy { padding-block: 0; }
+  .hero-title { font-size: min(13vw, 6rem); }
+  .hero-intro { flex-direction: column; }
+  .hero-intro p { flex: none; }
+  .hero-actions, .hero-foot { justify-content: center; }
+  .hero-foot { margin-top: 1.25rem; }
 
   .featured-summary { order: -1; }
 
