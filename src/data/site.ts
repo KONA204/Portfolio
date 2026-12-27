@@ -10,7 +10,7 @@ export const site = {
   initials: 'EI',
   role: 'Software Engineer',
   location: 'Nigeria',
-  tagline: "Emmanuel Idowu — crafting modern web experiences with code & design.",
+  tagline: "Emmanuel Idowu crafts modern web experiences with code & design.",
   bio: "I build websites and interfaces. My final-year research used machine learning to compare handwriting samples.",
   status: 'Available for opportunities',
   statusLabel: 'Available for opportunities',

@@ -17,7 +17,7 @@ export default function Home() {
   usePortfolioMotion(main)
 
   useEffect(() => {
-    document.title = 'Emmanuel Idowu — Software Engineer'
+    document.title = 'Emmanuel Idowu | Software Engineer'
 
     const description = document.querySelector('meta[name="description"]')
     description?.setAttribute(
@@ -26,7 +26,7 @@ export default function Home() {
     )
 
     const ogTitle = document.querySelector('meta[property="og:title"]')
-    ogTitle?.setAttribute('content', 'Emmanuel Idowu — Software Engineer')
+    ogTitle?.setAttribute('content', 'Emmanuel Idowu | Software Engineer')
 
     const ogDescription = document.querySelector('meta[property="og:description"]')
     ogDescription?.setAttribute(

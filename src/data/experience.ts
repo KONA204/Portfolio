@@ -12,7 +12,7 @@ export const experiences: Experience[] = [
     company: 'Spectranet Limited',
     team: 'Marketing / Media & Technology',
     title: 'SIWES Intern',
-    period: 'July 7, 2025 — September 29, 2025',
+    period: 'July 7, 2025 to September 29, 2025',
     summary:
       'Hands-on industry experience across website maintenance, frontend development, digital content and UI/UX during a three-month SIWES industrial placement.',
     responsibilities: [

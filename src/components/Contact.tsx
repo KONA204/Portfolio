@@ -151,7 +151,7 @@ export function Contact() {
             {status === 'success' && (
               <p className="mt-4 flex items-center gap-2 rounded-xl border border-accent/40 bg-accent-soft px-4 py-3 meta-text text-accent" role="status">
                 <CheckCircle2 className="h-4 w-4 shrink-0" />
-                Thanks — your message has been sent.
+                Thanks! Your message has been sent.
               </p>
             )}
             {status === 'error' && (

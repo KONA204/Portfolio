@@ -41,13 +41,13 @@ export const featuredProject: Project = {
     {
       heading: 'Problem',
       body: [
-        'Handwriting analysis is a core part of forensic investigation — used to authenticate documents, detect forgery and attribute signatures. Traditional methods rely on trained examiners and can be slow, subjective and hard to scale across large numbers of samples.',
+        'Forensic examiners use handwriting analysis to authenticate documents, detect forgery and attribute signatures. Traditional methods rely on trained examiners and can be slow, subjective and hard to scale across large numbers of samples.',
       ],
     },
     {
       heading: 'Objective',
       body: [
-        'Build a machine-learning system that takes two handwriting samples and returns a verification decision — whether the samples originate from the same writer — with clear, reproducible methodology and sensible accuracy for a research prototype.',
+        'Build a machine-learning system that determines whether two handwriting samples came from the same writer. Use a clear, reproducible method and aim for accuracy appropriate for a research prototype.',
       ],
     },
     {
@@ -130,7 +130,7 @@ export const projects: Project[] = [
     description:
       'A modern shopping experience with product browsing, search, filtering, cart, checkout and authentication.',
     longDescription:
-      'A full-featured e-commerce concept covering the complete shopping journey — browse catalogues, search and filter products, manage a cart, check out and sign in.',
+      'A full-featured e-commerce concept covering the complete shopping journey. Shoppers can browse catalogues, search and filter products, manage a cart, check out and sign in.',
     technologies: ['React', 'JavaScript', 'Tailwind CSS'],
     image: { from: '#201a26', via: '#2a2033', to: '#100e14', glyph: '◇' },
     github: '',
@@ -143,7 +143,7 @@ export const projects: Project[] = [
     description:
       'A food ordering and delivery concept with restaurant discovery, browsing, cart, ordering and delivery tracking.',
     longDescription:
-      'A food-ordering concept focused on the end-to-end ordering flow — discovering restaurants, building an order, and tracking delivery from kitchen to doorstep.',
+      'A food-ordering concept that lets customers discover restaurants, place an order and track delivery from kitchen to doorstep.',
     technologies: ['React', 'JavaScript', 'Tailwind CSS'],
     image: { from: '#241f17', via: '#2e2819', to: '#121009', glyph: '◉' },
     github: '',
@@ -169,7 +169,7 @@ export const projects: Project[] = [
     description:
       'A visually rich website featuring large imagery, smooth scrolling, project galleries and elegant typography.',
     longDescription:
-      'An image-first website concept for an interior design studio — large photography, smooth scrolling, gallery layouts and elegant, restrained typography.',
+      'An image-first website concept for an interior design studio with large photographs, smooth scrolling, gallery layouts and elegant, restrained typography.',
     technologies: ['HTML', 'CSS', 'JavaScript'],
     image: { from: '#26201d', via: '#332822', to: '#131010', glyph: '⌐' },
     github: '',
@@ -182,7 +182,7 @@ export const projects: Project[] = [
     description:
       'A frontend project demonstrating product cards, product selection, responsive layouts and e-commerce interactions.',
     longDescription:
-      'An unofficial frontend exercise reimagining a premium footwear storefront — product cards, selection states and interactive e-commerce UI.',
+      'An unofficial frontend exercise reimagining a premium footwear storefront with product cards, selection states and interactive e-commerce UI.',
     technologies: ['React', 'JavaScript', 'Tailwind CSS'],
     image: { from: '#21201a', via: '#2c2b20', to: '#121109', glyph: '✓' },
     github: '',

@@ -56,7 +56,7 @@ export function ProjectDetails() {
   useEffect(() => {
     if (!project) return
 
-    document.title = `${project.title} — Emmanuel Idowu`
+    document.title = `${project.title} | Emmanuel Idowu`
 
     const description = document.querySelector('meta[name="description"]')
     description?.setAttribute('content', project.description)
@@ -67,7 +67,7 @@ export function ProjectDetails() {
       ogTitle.setAttribute('property', 'og:title')
       document.head.appendChild(ogTitle)
     }
-    ogTitle.setAttribute('content', `${project.title} — Emmanuel Idowu`)
+    ogTitle.setAttribute('content', `${project.title} | Emmanuel Idowu`)
 
     let ogDescription = document.querySelector('meta[property="og:description"]')
     if (!ogDescription) {

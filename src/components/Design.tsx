@@ -11,7 +11,7 @@ const designAreas = [
   {
     icon: MonitorSmartphone,
     title: 'Responsive Web',
-    text: 'Designing and building for every viewport — desktop, tablet and mobile.',
+    text: 'Designing and building for desktop, tablet and mobile screens.',
   },
   {
     icon: Layers,

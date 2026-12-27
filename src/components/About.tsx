@@ -31,7 +31,7 @@ export function About() {
         <div className="section-split">
           <div className="body-copy space-y-4">
             <p>
-              I'm Emmanuel — a Nigerian software engineering graduate with interests spanning{' '}
+              I'm Emmanuel, a Nigerian software engineering graduate with interests spanning{' '}
               <span className="text-fog">software development</span>,{' '}
               <span className="text-fog">web technologies</span>,{' '}
               <span className="text-fog">UI/UX design</span> and{' '}

@@ -54,7 +54,7 @@ export function Navbar() {
   return (
     <header className="site-header">
       <nav className="nav-shell" aria-label="Primary" data-scrolled={scrolled}>
-        <Link to="/" onClick={event => select(event, '/')} className="site-brand" aria-label={`${site.name} — home`}>
+        <Link to="/" onClick={event => select(event, '/')} className="site-brand" aria-label={`${site.name} home`}>
           {site.brand}
         </Link>
         <div className="nav-links">{items}</div>
