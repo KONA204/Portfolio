@@ -1,6 +1,6 @@
 import { useRef, useState, type MouseEvent } from 'react'
 import { flushSync } from 'react-dom'
-import { Moon, Sun } from 'lucide-react'
+import { MoonStar, SunMedium } from 'lucide-react'
 
 const themeKey = 'portfolio-theme'
 
@@ -79,7 +79,7 @@ export function ThemeToggle() {
 
     const apply = () => {
       root.dataset.theme = next ? 'dark' : 'light'
-      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', next ? '#181715' : '#f7f5ef')
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', next ? '#121214' : '#ffffff')
       try {
         localStorage.setItem(themeKey, root.dataset.theme)
       } catch {
@@ -131,10 +131,9 @@ export function ThemeToggle() {
       className="theme-toggle"
     >
       <span className="theme-icons" aria-hidden="true">
-        <Moon className="theme-moon size-[18px]" />
-        <Sun className="theme-sun size-[18px]" />
+        <MoonStar size={20} strokeWidth={1.8} className="theme-moon" />
+        <SunMedium size={22} strokeWidth={1.8} className="theme-sun" />
       </span>
-      <span className="theme-label" aria-hidden="true">{dark ? 'Light' : 'Dark'}</span>
     </button>
   )
 }
